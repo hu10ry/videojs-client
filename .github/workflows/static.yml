@@ -1,0 +1,21 @@
+name: Deploy to hu10ry.github.io/tools/video
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Deploy to subfolder in user.github.io
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.ACTIONS_DEPLOY_TOKEN }}
+          external_repository: hu10ry/hu10ry.github.io
+          publish_branch: main
+          publish_dir: src
+          destination_dir: tools/video
