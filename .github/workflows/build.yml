@@ -22,15 +22,13 @@ jobs:
         with:
           node-version: 22
 
-<<<<<<< HEAD
-      - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
-=======
+      - name: Install esbuild
+        run: npm install --no-save --no-package-lock esbuild
+
       - name: Build HTML
         run: node src/build.mjs src/index.html ./dist.html
->>>>>>> 6554afd (fix build action)
 
-      - name: Create GitHub Release
+      - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
           files: dist.html
