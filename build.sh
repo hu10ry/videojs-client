@@ -1,0 +1,1 @@
+node src/build.mjs src/index.html ./dist.html
