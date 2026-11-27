@@ -4,11 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-<<<<<<< HEAD
-        description: Existing git tag to build and publish (for example, v1.2.3)
-=======
         description: New release tag to create (for example, v1.2.3)
->>>>>>> 5f3a77c (update build.yml)
         required: true
         type: string
 
@@ -21,8 +17,6 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.tag_name }}
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -45,8 +39,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ inputs.tag_name }}
-<<<<<<< HEAD
-        run: gh release create "$RELEASE_TAG" ./index.htmL --generate-notes
-=======
         run: gh release create "$RELEASE_TAG" ./index.htmL --generate-notes --target "$GITHUB_SHA"
->>>>>>> 5f3a77c (update build.yml)
