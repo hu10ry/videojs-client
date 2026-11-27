@@ -17,5 +17,5 @@ jobs:
           personal_token: ${{ secrets.ACTIONS_DEPLOY_TOKEN }}
           external_repository: hu10ry/hu10ry.github.io
           publish_branch: main
-          publish_dir: src
-          destination_dir: tools/video
+          publish_dir: ./src/
+          destination_dir: tools/video/
