@@ -1,9 +1,12 @@
 name: Build and publish release
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Existing git tag to build and publish (for example, v1.2.3)
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -14,6 +17,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag_name }}
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -35,4 +40,5 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" ./index.htmL --generate-notes
+          RELEASE_TAG: ${{ inputs.tag_name }}
+        run: gh release create "$RELEASE_TAG" ./index.htmL --generate-notes
